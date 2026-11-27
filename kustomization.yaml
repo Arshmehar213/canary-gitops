@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: canary-demo
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - serviceaccount.yaml
+  - resourcequota.yaml
+  - limitrange.yaml
+  - rollout.yaml
+  - analysis-template.yaml
+  - service.yaml
+  - stable-service.yaml
+  - canary-service.yaml
+  - virtual-service.yaml

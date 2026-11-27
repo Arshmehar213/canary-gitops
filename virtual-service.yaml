@@ -1,0 +1,23 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: canary-demo-app
+  namespace: canary-demo
+spec:
+  hosts:
+    - canary-demo-app
+  http:
+    - name: primary
+      route:
+        # Stable destination and weight
+        # Canary destination and weight
+        - destination:
+            host: canary-demo-app-stable
+            port: 
+              number: 80
+          weight: 100
+        - destination:
+            host: canary-demo-app-canary
+            port: 
+              number: 80
+          weight: 0

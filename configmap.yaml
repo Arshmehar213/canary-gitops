@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: canary-demo-config
+  namespace: canary-demo 
+data:
+  APP_NAME: "canary-demo-app"
+  FAILURE_MODE: none
+  FAILURE_RATE: "0.0"
+  INJECTED_LATENCY_SECONDS: "0"
